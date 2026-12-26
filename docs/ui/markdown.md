@@ -397,8 +397,9 @@ unless `Options.WrapCode` is true. Tabs in code stop every 4 columns.
 
 `CodeBlock` replaces `markdown.DefaultCodeBlock` for every code block, and
 `Code` replaces blocks of specific languages (such as `"mermaid"`). Both run
-once when the block appears; read `b.Code()` and `b.Open()` inside bindings or
-`ui.Dynamic` to follow a streaming block:
+once when the block appears: `b.Code()` and `b.Open()` there give the block
+as it is made, so read them inside bindings or `ui.Dynamic` to follow a
+streaming block:
 
 ```go
 opts.Code = map[string]func(*markdown.CodeBlockView){

@@ -202,12 +202,15 @@ func chunkSpans(cs *codeState, first, last int) int {
 func (st *viewState) codeBlock(r *blockRow) {
 	b := st.doc.Block(r.i)
 	cb := &CodeBlockView{Language: b.Language(), Info: b.Info(), st: st, r: r, cs: r.code}
+	// A hook runs once, as the block shows: a read of the block's Code or
+	// Open there is the block as it is made, not a read to follow, and is
+	// not reported as one outside any binding.
 	if f := st.o.Code[cb.Language]; f != nil {
-		f(cb)
+		ui.Untrack(func() struct{} { f(cb); return struct{}{} })
 		return
 	}
 	if st.o.CodeBlock != nil {
-		st.o.CodeBlock(cb)
+		ui.Untrack(func() struct{} { st.o.CodeBlock(cb); return struct{}{} })
 		return
 	}
 	DefaultCodeBlock(cb)
